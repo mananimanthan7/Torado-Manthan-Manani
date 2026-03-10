@@ -1,0 +1,240 @@
+import React, { useState } from 'react';
+import { Facebook, Twitter, Instagram, Phone, Mail, Truck, ChevronDown, Menu, X } from 'lucide-react';
+
+const TopBar = () => {
+  return (
+    <div className="bg-[#007aff] text-white py-2 px-4 md:px-12 lg:px-18 flex justify-between items-center text-sm font-medium">
+      <div className="flex items-center space-x-6">
+        {/* Social Icons - Hidden on small mobile */}
+        <div className="hidden sm:flex items-center space-x-4 border-r border-white/20 pr-6 mr-6 h-4">
+          <a href="#" className="hover:text-blue-200 transition-colors"><Facebook size={16} fill="currentColor" /></a>
+          <a href="#" className="hover:text-blue-200 transition-colors"><Twitter size={16} fill="currentColor" /></a>
+          <a href="#" className="hover:text-blue-200 transition-colors"><Instagram size={16} /></a>
+        </div>
+
+        {/* Contact info - Only email on small mobile */}
+        <div className="flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-2">
+            <Phone size={14} className="rotate-90 fill-white" />
+            <span>(+44) 02039632662</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Mail size={14} className="fill-white" />
+            <span className="hidden xs:inline">hello@torado.com</span>
+            <span className="xs:hidden">Email Us</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center">
+        <a href="#" className="flex items-center space-x-2 hover:underline mr-4 sm:mr-8 text-xs sm:text-sm">
+          <Truck size={16} className="fill-white" />
+          <span>Track Order</span>
+        </a>
+
+        {/* Language Switcher */}
+        <div className="bg-[#ffbe00] text-black px-3 sm:px-4 py-2 flex items-center space-x-2 font-bold cursor-pointer h-10 -my-2 ml-2 sm:ml-4">
+          <span>ENG</span>
+          <ChevronDown size={14} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const MobileNavLink = ({ link }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="border-b border-gray-100 pb-4">
+      <div
+        className={`flex justify-between items-center cursor-pointer font-semibold ${link.active ? 'text-[#ff6d5a]' : 'text-[#475569]'}`}
+        onClick={() => link.hasDropdown && setIsOpen(!isOpen)}
+      >
+        <span>{link.name}</span>
+        {link.hasDropdown && (
+          <ChevronDown
+            size={14}
+            className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        )}
+      </div>
+
+      {link.hasDropdown && isOpen && (
+        <div className="mt-4 ml-4 space-y-4 border-l-2 border-gray-50 pl-4">
+          {link.subLinks.map((subLink) => (
+            <div
+              key={subLink.name}
+              className={`text-sm font-medium cursor-pointer hover:text-[#ff6d5a] transition-colors ${subLink.active ? 'text-[#ff6d5a]' : 'text-[#475569]'}`}
+            >
+              {subLink.name}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  const navLinks = [
+    {
+      name: 'Home',
+      hasDropdown: true,
+      active: true,
+      subLinks: [
+        { name: 'Home Demo - 1', active: true },
+        { name: 'Home Demo - 2' },
+        { name: 'Home Demo - 3' },
+      ]
+    },
+    { name: 'About Us', hasDropdown: false },
+    {
+      name: 'Services',
+      hasDropdown: true,
+      subLinks: [
+        { name: 'Our Services' },
+        { name: 'Service Details' },
+      ]
+    },
+    {
+      name: 'Pages',
+      hasDropdown: true,
+      subLinks: [
+        { name: 'Projects', hasSubDropdown: true },
+        { name: 'FAQ' },
+        { name: 'Testimonials' },
+        { name: 'Get A Quote' },
+        { name: 'Tracking Shipment' },
+        { name: 'Terms & Conditions' },
+        { name: 'Privacy Policy' },
+        { name: '404 Error Page' },
+      ]
+    },
+    {
+      name: 'Blog',
+      hasDropdown: true,
+      subLinks: [
+        { name: 'Blog Grid' },
+        { name: 'Blog Details' },
+      ]
+    },
+    { name: 'Contact Us', hasDropdown: false },
+  ];
+
+  return (
+    <nav className=" w-full font-sans relative">
+      <TopBar />
+      <div className="bg-white lg:px-18 md:px-12 px-4  py-4 flex justify-between items-center shadow-sm sticky top-0 z-40">
+        {/* Logo */}
+        <div className="flex items-center cursor-pointer">
+          <img
+            src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/black-logo.svg"
+            alt="Torado Logo"
+            className="h-8 md:h-10 w-auto"
+          />
+        </div>
+
+        {/* Desktop Navigation Links */}
+        <div className="hidden lg:flex items-center space-x-10 text-[15px] font-semibold text-[#475569]">
+          {navLinks.map((link) => (
+            <div
+              key={link.name}
+              className="relative group flex items-center space-x-1 cursor-pointer py-4"
+            >
+              <div className={`flex items-center space-x-1 group-hover:text-[#ff6d5a] transition-colors ${link.active ? 'text-[#ff6d5a]' : ''}`}>
+                {link.hasDropdown ? (
+                  <>
+                    <span>{link.name}</span>
+                    <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
+                  </>
+                ) : (
+                  <a href="#" className="inherit">{link.name}</a>
+                )}
+              </div>
+
+              {/* Dropdown Menu */}
+              {link.hasDropdown && (
+                <div className="absolute top-full left-0 w-64 bg-white shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform translate-y-2 group-hover:translate-y-0 rounded-sm overflow-hidden border-t-2 border-[#ff6d5a]">
+                  <div className="flex flex-col">
+                    {link.subLinks.map((subLink) => (
+                      <div
+                        key={subLink.name}
+                        className={`px-6 py-4 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 cursor-pointer
+                          ${subLink.active ? 'bg-[#1e293b] text-white' : 'text-[#475569] hover:bg-black hover:text-white'}
+                          flex justify-between items-center
+                        `}
+                      >
+                        <span>{subLink.name}</span>
+                        {subLink.hasSubDropdown && <ChevronDown size={12} className="-rotate-90" />}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Action Button & Menu Icon */}
+        <div className="flex items-center">
+          <button className="hidden sm:block bg-[#ff6d5a] text-white px-4 md:px-8 py-2 md:py-4 rounded-sm font-bold shadow-xl shadow-[#ff6d5a]/40 hover:bg-[#3CB879] hover:shadow-[#3CB879]/40 transition-all text-sm md:text-base duration-300">
+            Request A Quote
+          </button>
+
+          {/* Mobile menu icon */}
+          <div
+            className="lg:hidden p-2 text-[#1e293b] cursor-pointer hover:bg-gray-100 rounded-lg transition-colors"
+            onClick={toggleMenu}
+          >
+            <Menu size={28} />
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Sidebar Overlay */}
+      <div
+        className={`fixed inset-0 bg-black/50 transition-opacity duration-300 z-50 ${isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        onClick={toggleMenu}
+      />
+
+      {/* Mobile Sidebar */}
+      <div
+        className={`fixed top-0 right-0 h-full w-[280px] bg-white z-50 transform transition-transform duration-300 ease-in-out shadow-2xl overflow-y-auto ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+      >
+        <div className="p-6">
+          <div className="flex justify-between items-center mb-10">
+            <img
+              src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/black-logo.svg"
+              alt="Torado Logo"
+              className="h-8 w-auto"
+            />
+            <X
+              className="text-[#1e293b] cursor-pointer hover:rotate-90 transition-transform duration-300"
+              size={24}
+              onClick={toggleMenu}
+            />
+          </div>
+
+          <div className="space-y-6">
+            {navLinks.map((link) => (
+              <MobileNavLink key={link.name} link={link} />
+            ))}
+
+            <div className="pt-4 sm:hidden">
+              <button className="w-full bg-[#ff6d5a] text-white px-6 py-4 rounded-sm font-bold shadow-lg shadow-[#ff6d5a]/20">
+                Request A Quote
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
