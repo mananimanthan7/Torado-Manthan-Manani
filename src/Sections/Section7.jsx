@@ -53,7 +53,7 @@ const Section7 = () => {
     ];
 
     return (
-        <section className="py-24 px-4 overflow-hidden bg-white">
+        <section className="pt-20 px-4 overflow-hidden bg-white lg:-mb-26">
             <div className="max-w-5xl mx-auto relative">
                 {/* Section Header */}
                 <div className="text-center mb-10">
@@ -76,8 +76,8 @@ const Section7 = () => {
                                 key={index}
                                 onClick={() => setActiveTab(index)}
                                 className={`px-3 py-4 rounded-lg font-bold text-xs tracking-widest transition-all duration-300 ${activeTab === index
-                                        ? "bg-white text-[#ff6d5a] shadow-sm italic"
-                                        : "text-[#64748b] hover:text-[#ff6d5a]"
+                                    ? "bg-white text-[#ff6d5a] shadow-sm italic"
+                                    : "text-[#64748b] hover:text-[#ff6d5a]"
                                     }`}
                             >
                                 {tab.title}
@@ -116,7 +116,7 @@ const Section7 = () => {
                         </div>
 
                         {/* Image Layer (Behind content/form visually but between them in grid) */}
-                        <div className="relative h-[300px] lg:h-[500px] lg:absolute lg:inset-y-0 lg:right-70 z-0 -top-52 w-[300px]">
+                        <div className="relative h-[300px] lg:h-[500px] lg:absolute lg:inset-y-0 lg:right-70 z-0 -top-52 lg:w-[300px] w-full mt-40 lg:mt-0 ">
                             <AnimatePresence mode="wait">
                                 <motion.img
                                     key={activeTab}
@@ -130,21 +130,31 @@ const Section7 = () => {
                                 />
                             </AnimatePresence>
 
-                            {/* Decorative Red Shape */}
-                            <img
-                                src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/shapes/expert-shape1.png"
-                                alt=""
-                                className="absolute -top-10 -right-10 w-32 h-32 hidden lg:block"
-                            />
+                            <div
+                            >
+                                {/* Decorative Red Shape */}
+                                <motion.img
+                                    src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/shapes/expert-shape1.png"
+                                    alt=""
+                                    className="absolute -top-10 -right-65 w-15 h-15 hidden lg:block"
+                                    animate={{ x: [0, 30, 0] }}
+                                    transition={{
+                                        duration: 5,
+                                        repeat: Infinity,
+                                        ease: "easeInOut"
+                                    }}
+                                />
+
+                            </div>
                         </div>
 
                         {/* Expert Contact Form */}
-                        <div className="lg:ml-auto w-[70%] lg:max-w-md relative z-10 lg:translate-x-12">
+                        <div className="lg:ml-auto lg:w-[70%] w-full lg:max-w-md relative z-10 lg:translate-x-12 -mt-50 lg:mt-0">
                             <motion.div
                                 initial={{ opacity: 0, x: 50 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
-                                className="bg-[#ffcc00] p-4 md:p-6 rounded-2xl shadow-xl"
+                                className="bg-[#ffcc00] p-4 mb:p-6 rounded shadow-xl"
                             >
                                 <h3 className="text-xl font-bold text-[#1e293b] mb-8 text-center uppercase tracking-wide italic">
                                     Connect With An Expert
@@ -176,7 +186,7 @@ const Section7 = () => {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="bg-[#3b82f6] text-white py-3 px-5 rounded-2xl flex flex-wrap justify-start items-center gap-6 mt-12 w-[700px] lg:absolute bottom-50"
+                    className="bg-[#3b82f6] text-white py-3 lg:px-5 px-2 rounded flex flex-wrap lg:justify-start justify-center items-center lg:gap-6 gap-2 lg:mt-5 -mt-12 lg:w-[700px] w-full  lg:absolute bottom-50 "
                 >
                     <div className="flex items-center gap-4">
                         <div className="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center">

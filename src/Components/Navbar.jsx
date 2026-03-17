@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Facebook, Twitter, Instagram, Phone, Mail, Truck, ChevronDown, Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const TopBar = () => {
   return (
@@ -42,16 +43,20 @@ const TopBar = () => {
   );
 };
 
-const MobileNavLink = ({ link }) => {
+const MobileNavLink = ({ link, toggleMenu }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="border-b border-gray-100 pb-4">
       <div
         className={`flex justify-between items-center cursor-pointer font-semibold ${link.active ? 'text-[#ff6d5a]' : 'text-[#475569]'}`}
-        onClick={() => link.hasDropdown && setIsOpen(!isOpen)}
+        onClick={() => link.hasDropdown ? setIsOpen(!isOpen) : toggleMenu()}
       >
-        <span>{link.name}</span>
+        {link.hasDropdown ? (
+          <span>{link.name}</span>
+        ) : (
+          <Link to={link.path || '#'} className="w-full">{link.name}</Link>
+        )}
         {link.hasDropdown && (
           <ChevronDown
             size={14}
@@ -63,12 +68,14 @@ const MobileNavLink = ({ link }) => {
       {link.hasDropdown && isOpen && (
         <div className="mt-4 ml-4 space-y-4 border-l-2 border-gray-50 pl-4">
           {link.subLinks.map((subLink) => (
-            <div
+            <Link
               key={subLink.name}
-              className={`text-sm font-medium cursor-pointer hover:text-[#ff6d5a] transition-colors ${subLink.active ? 'text-[#ff6d5a]' : 'text-[#475569]'}`}
+              to={subLink.path || '#'}
+              onClick={toggleMenu}
+              className={`block text-sm font-medium cursor-pointer hover:text-[#ff6d5a] transition-colors ${subLink.active ? 'text-[#ff6d5a]' : 'text-[#475569]'}`}
             >
               {subLink.name}
-            </div>
+            </Link>
           ))}
         </div>
       )}
@@ -87,56 +94,66 @@ const Navbar = () => {
       hasDropdown: true,
       active: true,
       subLinks: [
-        { name: 'Home Demo - 1', active: true },
-        { name: 'Home Demo - 2' },
-        { name: 'Home Demo - 3' },
+        { name: 'Home Demo - 1', active: true, path: '/' },
+        { name: 'Home Demo - 2', path: '/' },
+        { name: 'Home Demo - 3', path: '/' },
       ]
     },
-    { name: 'About Us', hasDropdown: false },
+    { name: 'About Us', hasDropdown: false, path: '/about' },
     {
       name: 'Services',
       hasDropdown: true,
       subLinks: [
-        { name: 'Our Services' },
-        { name: 'Service Details' },
+        { name: 'Our Services', path: '/our-service' },
+        { name: 'Service Details', path: '/our-service-details' },
       ]
     },
     {
       name: 'Pages',
       hasDropdown: true,
       subLinks: [
-        { name: 'Projects', hasSubDropdown: true },
-        { name: 'FAQ' },
-        { name: 'Testimonials' },
-        { name: 'Get A Quote' },
-        { name: 'Tracking Shipment' },
-        { name: 'Terms & Conditions' },
-        { name: 'Privacy Policy' },
-        { name: '404 Error Page' },
+        { 
+          name: 'Projects', 
+          hasSubDropdown: true, 
+          path: '#',
+          nestedLinks: [
+            { name: 'Our Projects', path: '/our-projects' },
+            { name: 'Project Details', path: '/project-details' }
+          ]
+        },
+        { name: 'FAQ', path: '/faqs' },
+        { name: 'Testimonials', path: '/testinomial' },
+        { name: 'Get A Quote', path: '/get-quote' },
+        { name: 'Tracking Shipment', path: '/tracking-shipment' },
+        { name: 'Terms & Conditions', path: '/terms-conditions' },
+        { name: 'Privacy Policy', path: '/privacy-policy' },
+        { name: '404 Error Page', path: '/404' },
       ]
     },
     {
       name: 'Blog',
       hasDropdown: true,
       subLinks: [
-        { name: 'Blog Grid' },
-        { name: 'Blog Details' },
+        { name: 'Blog Grid', path: '/our-blog' },
+        { name: 'Blog Details', path: '/our-details' },
       ]
     },
-    { name: 'Contact Us', hasDropdown: false },
+    { name: 'Contact Us', hasDropdown: false, path: '/contact' },
   ];
 
   return (
-    <nav className=" w-full font-sans relative">
+    <>
       <TopBar />
-      <div className="bg-white lg:px-18 md:px-12 px-4  py-4 flex justify-between items-center shadow-sm sticky top-0 z-40">
+      <div className="bg-white lg:px-18 md:px-12 px-4 py-4 flex justify-between items-center shadow-sm sticky top-0 z-40">
         {/* Logo */}
         <div className="flex items-center cursor-pointer">
-          <img
-            src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/black-logo.svg"
-            alt="Torado Logo"
-            className="h-8 md:h-10 w-auto"
-          />
+          <Link to="/">
+            <img
+              src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/black-logo.svg"
+              alt="Torado Logo"
+              className="h-8 md:h-10 w-auto"
+            />
+          </Link>
         </div>
 
         {/* Desktop Navigation Links */}
@@ -153,24 +170,42 @@ const Navbar = () => {
                     <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
                   </>
                 ) : (
-                  <a href="#" className="inherit">{link.name}</a>
+                  <Link to={link.path || '#'} className="inherit">{link.name}</Link>
                 )}
               </div>
 
               {/* Dropdown Menu */}
               {link.hasDropdown && (
                 <div className="absolute top-full left-0 w-64 bg-white shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform translate-y-2 group-hover:translate-y-0 rounded-sm overflow-hidden border-t-2 border-[#ff6d5a]">
-                  <div className="flex flex-col">
+                  <div className="flex flex-col relative">
                     {link.subLinks.map((subLink) => (
-                      <div
-                        key={subLink.name}
-                        className={`px-6 py-4 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 cursor-pointer
-                          ${subLink.active ? 'bg-[#1e293b] text-white' : 'text-[#475569] hover:bg-black hover:text-white'}
-                          flex justify-between items-center
-                        `}
-                      >
-                        <span>{subLink.name}</span>
-                        {subLink.hasSubDropdown && <ChevronDown size={12} className="-rotate-90" />}
+                      <div key={subLink.name} className="relative group">
+                        <Link
+                          to={subLink.path || '#'}
+                          className={`w-full text-left px-6 py-4 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 cursor-pointer flex justify-between items-center
+                            ${subLink.active ? 'bg-[#1e293b] text-white' : 'text-[#475569] hover:bg-black hover:text-white'}
+                          `}
+                        >
+                          <span>{subLink.name}</span>
+                          {subLink.hasSubDropdown && <ChevronDown size={12} className="-rotate-90" />}
+                        </Link>
+                        
+                        {/* Sub Dropdown Menu mapping */}
+                        {subLink.hasSubDropdown && subLink.nestedLinks && (
+                          <div className="absolute top-0 right-full w-64 bg-white shadow-xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 z-50 transform translate-x-2 group-hover/sub:translate-x-0 rounded-sm overflow-hidden border-t-2 border-[#ff6d5a]">
+                            <div className="flex flex-col">
+                              {subLink.nestedLinks.map((nested) => (
+                                <Link
+                                  key={nested.name}
+                                  to={nested.path || '#'}
+                                  className="px-6 py-4 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 text-[#475569] hover:bg-black hover:text-white block"
+                                >
+                                  {nested.name}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -182,9 +217,9 @@ const Navbar = () => {
 
         {/* Action Button & Menu Icon */}
         <div className="flex items-center">
-          <button className="hidden sm:block bg-[#ff6d5a] text-white px-4 md:px-8 py-2 md:py-4 rounded-sm font-bold shadow-xl shadow-[#ff6d5a]/40 hover:bg-[#3CB879] hover:shadow-[#3CB879]/40 transition-all text-sm md:text-base duration-300">
+          <Link to="/get-quote" className="hidden sm:block bg-[#ff6d5a] text-white px-4 md:px-8 py-2 md:py-4 rounded-sm font-bold shadow-xl shadow-[#ff6d5a]/40 hover:bg-[#3CB879] hover:shadow-[#3CB879]/40 transition-all text-sm md:text-base duration-300">
             Request A Quote
-          </button>
+          </Link>
 
           {/* Mobile menu icon */}
           <div
@@ -226,14 +261,14 @@ const Navbar = () => {
             ))}
 
             <div className="pt-4 sm:hidden">
-              <button className="w-full bg-[#ff6d5a] text-white px-6 py-4 rounded-sm font-bold shadow-lg shadow-[#ff6d5a]/20">
+              <Link to="/get-quote" onClick={toggleMenu} className="block w-full bg-[#ff6d5a] text-white px-6 py-4 rounded-sm font-bold shadow-lg shadow-[#ff6d5a]/20 text-center">
                 Request A Quote
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </div>
-    </nav>
+    </>
   );
 };
 
