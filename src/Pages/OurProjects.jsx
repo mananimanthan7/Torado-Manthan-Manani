@@ -111,25 +111,25 @@ const OurProjects = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                                className="group bg-[#f8f9fa] rounded-2xl overflow-hidden hover:-translate-y-2 transition-transform duration-500"
+                                className="group bg-[#f8f9fa] rounded-2xl overflow-hidden  transition-transform duration-500 "
                             >
-                                <div className="p-4 bg-white">
-                                    <div className="overflow-hidden rounded-xl h-[300px]">
+                                <div className="bg-white">
+                                    <div className="overflow-hidden rounded-t-xl h-[400px]">
                                         <img 
                                             src={project.image} 
                                             alt={project.title} 
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                            className="w-full h-full object-cover transition-transform duration-700 "
                                         />
                                     </div>
                                 </div>
                                 <div className="p-8 pb-10">
-                                    <h3 className="text-xl font-bold text-[#111827] mb-4 leading-snug group-hover:text-[#ff6d5a] transition-colors line-clamp-2 pr-6">
-                                        <Link to="#">{project.title}</Link>
+                                    <h3 className="text-xl font-bold text-[#111827] mb-4 leading-snug transition-colors line-clamp-2 pr-6">
+                                        <Link to="/project-details">{project.title}</Link>
                                     </h3>
                                     <p className="text-[#64748b] text-[15px] leading-relaxed mb-6 font-medium">
                                         {project.description}
                                     </p>
-                                    <Link to="#" className="flex items-center text-[#007aff] text-[13px] font-bold uppercase tracking-widest gap-2">
+                                    <Link to="/project-details" className="flex items-center text-[#007aff] text-[13px] font-bold uppercase tracking-widest gap-2">
                                         LEARN MORE
                                         <ArrowRight size={16} />
                                     </Link>
@@ -142,7 +142,7 @@ const OurProjects = () => {
                         <button className="bg-[#007aff] hover:bg-blue-700 text-white text-[13px] font-bold uppercase tracking-wider py-4 px-10 rounded transition-colors shadow-lg shadow-blue-500/30">
                             Load More
                         </button>
-                    </div>
+                    </div> 
                 </div>
             </section>
 

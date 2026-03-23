@@ -18,6 +18,8 @@ import OurService from "./Pages/OurService";
 import OurServiceDetails from "./Pages/OurServiceDetails";
 import OurProjects from "./Pages/OurProjects";
 import ProjectDetails from "./Pages/ProjectDetails";
+import Home2 from "./Pages/Home2";
+import Home3 from "./Pages/Home3";
 
 const App = () => {
   return (
@@ -26,6 +28,8 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/home2" element={<Home2 />} />
+          <Route path="/home3" element={<Home3 />} />
           <Route path="/terms-conditions" element={<TermsCondition />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/get-quote" element={<Quote />} />

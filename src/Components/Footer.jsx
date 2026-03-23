@@ -10,26 +10,26 @@ const Footer = () => {
 
   const footerLinks = {
     services: [
-      { name: "Air Freight", path: "#" },
-      { name: "Ocean Freight", path: "#" },
-      { name: "Custom Clearance", path: "#" },
-      { name: "Road Freight", path: "#" },
-      { name: "Project Cargo Services", path: "#" },
-      { name: "Event Logistics", path: "#" }
+      { name: "Air Freight", path: "/our-service-details" },
+      { name: "Ocean Freight", path: "/our-service-details" },
+      { name: "Custom Clearance", path: "/our-service-details" },
+      { name: "Road Freight", path: "/our-service-details" },
+      { name: "Project Cargo Services", path: "/our-service-details" },
+      { name: "Event Logistics", path: "/our-service-details" }
     ],
     important: [
-      { name: "About Us", path: "#" },
-      { name: "FAQ", path: "#" },
-      { name: "Projects", path: "#" },
+      { name: "About Us", path: "/about" },
+      { name: "FAQ", path: "/faqs" },
+      { name: "Projects", path: "/our-projects" },
       { name: "Get A Quote", path: "/get-quote" },
       { name: "Blog", path: "#" },
-      { name: "Locations", path: "#" }
+      { name: "Locations", path: "/contact" }
     ],
     support: [
-      { name: "Customer Portal", path: "#" },
-      { name: "Support Portal", path: "#" },
+      { name: "Customer Portal", path: "/privacy-policy" },
+      { name: "Support Portal", path: "/terms-conditions" },
       { name: "Terms & Conditions", path: "/terms-conditions" },
-      { name: "Live Chat", path: "#" },
+      { name: "Live Chat", path: "/contact" },
       { name: "Privacy Policy", path: "/privacy-policy" }
     ]
   };
@@ -39,14 +39,16 @@ const Footer = () => {
       {/* Main Footer Section */}
       <div className="bg-[#F6F1F0] rounded-t-2xl pt-24 pb-16 px-6 md:px-12 lg:px-44">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
-
+ 
           {/* Column 1: Brand & About */}
           <div className="lg:col-span-1.5 pr-4">
-            <img
-              src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/black-logo.svg"
-              alt="Torado Logo"
-              className="h-10 mb-8"
-            />
+            <Link to="/">
+              <img
+                src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/black-logo.svg"
+                alt="Torado Logo"
+                className="h-10 mb-8"
+              />
+            </Link>
             <p className="text-[#64748b] leading-relaxed mb-10 text-[15px]">
               Powerful platform recommended by WordPress.org and trusted by the owners of over 2,800,000 domains.
             </p>
@@ -54,10 +56,10 @@ const Footer = () => {
               <h4 className="text-[#111827] font-bold mb-4 text-sm uppercase tracking-wider">Follow Us On:</h4>
               <div className="flex gap-4">
                 {[
-                  { icon: Facebook, href: "#" },
-                  { icon: Twitter, href: "#" },
-                  { icon: Instagram, href: "#" },
-                  { icon: Linkedin, href: "#" }
+                  { icon: Facebook, href: "https://www.facebook.com" },
+                  { icon: Twitter, href: "https://www.twitter.com" },
+                  { icon: Instagram, href: "https://www.instagram.com" },
+                  { icon: Linkedin, href: "https://www.linkedin.com" }
                 ].map((social, idx) => (
                   <motion.a
                     key={idx}

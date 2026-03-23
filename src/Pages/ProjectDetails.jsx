@@ -66,9 +66,9 @@ const ProjectDetails = () => {
                     </div>
 
                     <img 
-                        src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/projects/project6.jpg" 
+                        src="https://torado.envytheme.com/logistics-supply-chain-management/default/assets/img/projects/project-details1.jpg" 
                         alt="Project Overview" 
-                        className="w-full h-auto rounded z-10 relative mb-12 shadow-[0_20px_50px_rgba(0,0,0,0.1)] object-cover max-h-[500px]"
+                        className="w-full h-auto rounded-2xl z-10 relative mb-12 shadow-[0_20px_50px_rgba(0,0,0,0.1)] object-cover max-h-[500px]"
                     />
 
                     {/* Customer Block */}

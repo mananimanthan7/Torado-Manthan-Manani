@@ -45,6 +45,7 @@ const TopBar = () => {
 
 const MobileNavLink = ({ link, toggleMenu }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSubOpen, setIsSubOpen] = useState(false);
 
   return (
     <div className="border-b border-gray-100 pb-4">
@@ -68,14 +69,41 @@ const MobileNavLink = ({ link, toggleMenu }) => {
       {link.hasDropdown && isOpen && (
         <div className="mt-4 ml-4 space-y-4 border-l-2 border-gray-50 pl-4">
           {link.subLinks.map((subLink) => (
-            <Link
-              key={subLink.name}
-              to={subLink.path || '#'}
-              onClick={toggleMenu}
-              className={`block text-sm font-medium cursor-pointer hover:text-[#ff6d5a] transition-colors ${subLink.active ? 'text-[#ff6d5a]' : 'text-[#475569]'}`}
-            >
-              {subLink.name}
-            </Link>
+            <div key={subLink.name}>
+              <div
+                className={`flex justify-between items-center text-sm font-medium cursor-pointer hover:text-[#ff6d5a] transition-colors mb-4 ${subLink.active ? 'text-[#ff6d5a]' : 'text-[#475569]'}`}
+                onClick={() => subLink.hasSubDropdown ? setIsSubOpen(!isSubOpen) : toggleMenu()}
+              >
+                {subLink.hasSubDropdown ? (
+                  <span>{subLink.name}</span>
+                ) : (
+                  <Link to={subLink.path || '#'} className="w-full" onClick={toggleMenu}>
+                    {subLink.name}
+                  </Link>
+                )}
+                {subLink.hasSubDropdown && (
+                  <ChevronDown
+                    size={12}
+                    className={`transition-transform duration-300 ${isSubOpen ? 'rotate-180' : ''}`}
+                  />
+                )}
+              </div>
+
+              {subLink.hasSubDropdown && isSubOpen && subLink.nestedLinks && (
+                <div className="ml-4 space-y-3 mb-4 border-l-2 border-gray-50 pl-4">
+                  {subLink.nestedLinks.map((nested) => (
+                    <Link
+                      key={nested.name}
+                      to={nested.path || '#'}
+                      onClick={toggleMenu}
+                      className="block text-xs font-medium text-[#64748b] hover:text-[#ff6d5a] transition-colors"
+                    >
+                      {nested.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </div>
       )}
@@ -94,9 +122,9 @@ const Navbar = () => {
       hasDropdown: true,
       active: true,
       subLinks: [
-        { name: 'Home Demo - 1', active: true, path: '/' },
-        { name: 'Home Demo - 2', path: '/' },
-        { name: 'Home Demo - 3', path: '/' },
+        { name: 'Home Demo - 1', path: '/' },
+        { name: 'Home Demo - 2', path: '/home2' },
+        { name: 'Home Demo - 3', path: '/home3' },
       ]
     },
     { name: 'About Us', hasDropdown: false, path: '/about' },
@@ -112,9 +140,9 @@ const Navbar = () => {
       name: 'Pages',
       hasDropdown: true,
       subLinks: [
-        { 
-          name: 'Projects', 
-          hasSubDropdown: true, 
+        {
+          name: 'Projects',
+          hasSubDropdown: true,
           path: '#',
           nestedLinks: [
             { name: 'Our Projects', path: '/our-projects' },
@@ -176,29 +204,34 @@ const Navbar = () => {
 
               {/* Dropdown Menu */}
               {link.hasDropdown && (
-                <div className="absolute top-full left-0 w-64 bg-white shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform translate-y-2 group-hover:translate-y-0 rounded-sm overflow-hidden border-t-2 border-[#ff6d5a]">
+                <div className="absolute top-full left-0 w-64 bg-white shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform translate-y-2 group-hover:translate-y-0 rounded-sm border-t-2 border-[#ff6d5a]">
                   <div className="flex flex-col relative">
                     {link.subLinks.map((subLink) => (
-                      <div key={subLink.name} className="relative group">
+                      <div key={subLink.name} className="relative group/sub">
                         <Link
                           to={subLink.path || '#'}
-                          className={`w-full text-left px-6 py-4 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 cursor-pointer flex justify-between items-center
-                            ${subLink.active ? 'bg-[#1e293b] text-white' : 'text-[#475569] hover:bg-black hover:text-white'}
+                          className={`w-full text-left px-6 py-4 text-[14px] font-semibold transition-all duration-300 border-b border-gray-100 last:border-0 cursor-pointer flex justify-between items-center group/item first:rounded-t-sm last:rounded-b-sm
+                            ${subLink.active ? 'bg-black text-[#ff6d5a]' : 'text-[#1e293b] hover:bg-black hover:text-[#ff6d5a] group-hover/sub:bg-black group-hover/sub:text-[#ff6d5a]'}
                           `}
                         >
                           <span>{subLink.name}</span>
-                          {subLink.hasSubDropdown && <ChevronDown size={12} className="-rotate-90" />}
+                          {subLink.hasSubDropdown && (
+                            <ChevronDown
+                              size={14}
+                              className="rotate-90 group-hover/sub:-rotate-0 transition-transform duration-300"
+                            />
+                          )}
                         </Link>
-                        
-                        {/* Sub Dropdown Menu mapping */}
+
+                        {/* Sub Dropdown Menu - New "Floating" Style */}
                         {subLink.hasSubDropdown && subLink.nestedLinks && (
-                          <div className="absolute top-0 right-full w-64 bg-white shadow-xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 z-50 transform translate-x-2 group-hover/sub:translate-x-0 rounded-sm overflow-hidden border-t-2 border-[#ff6d5a]">
-                            <div className="flex flex-col">
+                          <div className="absolute top-0 right-[100%] mr-1 w-60 bg-white shadow-2xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-500 z-50 transform translate-x-2 group-hover/sub:translate-x-0 rounded-md overflow-hidden border-t-2 border-[#ff6d5a]">
+                            <div className="flex flex-col py-2">
                               {subLink.nestedLinks.map((nested) => (
                                 <Link
                                   key={nested.name}
                                   to={nested.path || '#'}
-                                  className="px-6 py-4 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 text-[#475569] hover:bg-black hover:text-white block"
+                                  className="px-6 py-3 text-[13px] font-medium transition-all duration-300 text-[#475569] hover:text-[#ff6d5a] hover:pl-8 relative group/nested block"
                                 >
                                   {nested.name}
                                 </Link>

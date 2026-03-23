@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* Swiper Pagination Custom Styles */
+.swiper-pagination-custom .swiper-pagination-bullet {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 109, 90, 0.2);
+  border: 1px solid #ff6d5a;
+  opacity: 1;
+  margin: 0 6px;
+  transition: all 0.3s;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.swiper-pagination-custom .swiper-pagination-bullet-active {
+  background: #ff6d5a;
+  width: 30px;
+  border-radius: 6px;
+}
